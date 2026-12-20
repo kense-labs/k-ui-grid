@@ -1,7 +1,7 @@
 namespace ui_grid;
 
 import std;
-import .internal.core;
+import .internal.ui_grid_core;
 
 struct GridSpec {
     viewport_w: i64 = 120,
@@ -31,13 +31,13 @@ fn resolve_tracks(spec: GridSpec&) -> GridResult {
     if spec.viewport_w <= 0 || spec.gap < 0 || spec.fixed_w < 0 || spec.fr1 <= 0 || spec.fr2 <= 0 {
         return GridResult { ok: false, rc: 1, .. };
     }
-    let gaps = core::track_gap_total(3, spec.gap);
+    let gaps = ui_grid_core::track_gap_total(3, spec.gap);
     let usable = spec.viewport_w - gaps - spec.fixed_w;
     if usable < 0 {
         return GridResult { ok: false, rc: 2, .. };
     }
     let total_fr = spec.fr1 + spec.fr2;
-    let w1 = core::distribute_fr(usable, spec.fr1, total_fr);
+    let w1 = ui_grid_core::distribute_fr(usable, spec.fr1, total_fr);
     let w2 = usable - w1;
     let used = spec.fixed_w + w1 + w2 + gaps;
     return GridResult { ok: true, rc: 0, t0: spec.fixed_w, t1: w1, t2: w2, used_w: used };

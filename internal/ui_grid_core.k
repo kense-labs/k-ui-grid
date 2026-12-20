@@ -1,4 +1,4 @@
-namespace core;
+namespace ui_grid_core;
 
 fn track_gap_total(count: i64, gap: i64) -> i64 {
     if count <= 1 { return 0; }
