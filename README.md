@@ -1,6 +1,6 @@
 # k-ui-grid
 
-K1203 · 网格布局 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1203 · 网格布局 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CSS Grid 轨道尺寸解析引擎，将固定像素轨道与 fr 弹性轨道按容器可用空间和间隙精确分配，零尺寸视口拒绝非法坐标。
 
@@ -11,7 +11,7 @@ CSS Grid 轨道尺寸解析引擎，将固定像素轨道与 fr 弹性轨道按�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ui_grid;`：
 
 ```sh
-k add kense-labs/k-ui-grid --version "^0.1.0"
+k add kense-labs/k-ui-grid --version "^0.1.1"
 k lock
 k audit
 ```
