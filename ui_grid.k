@@ -20,14 +20,14 @@ struct GridResult {
     used_w: i64  = 0,
 }
 
-fn grid_diagnostic(rc: i64) -> const u8[:] {
+inline fn grid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_viewport_or_weights"; }
     if rc == 2 { return "grid_space_exhausted"; }
     return "unknown_error";
 }
 
-fn resolve_tracks(spec: GridSpec&) -> GridResult {
+inline fn resolve_tracks(spec: GridSpec&) -> GridResult {
     if spec.viewport_w <= 0 || spec.gap < 0 || spec.fixed_w < 0 || spec.fr1 <= 0 || spec.fr2 <= 0 {
         return GridResult { ok: false, rc: 1, .. };
     }
